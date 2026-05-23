@@ -1,0 +1,233 @@
+<html lang="uk">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Prophet Online</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+    <div class="desktop-wrapper">
+    <header class="main-header">
+    <div class="header-top">
+    <div class="logo">THE DAILY PROPHET <span>ONLINE</span></div>
+    <div class="sub-logo">THE WIZARDING WORLD NEWS & COMMUNITY</div>
+    </div>
+    <nav class="main-nav">
+    <ul>
+        <li>HOME</li>
+        <li>HOGWARTS</li>
+        <li>NEWS</li>
+        <li>SORTS</li>
+        <li>SPELLS</li>
+        <li>COMMUNITY</li>
+        <li>SHOP</li>
+    </ul>
+    </nav>
+    </header>
+
+    <main class="parchment-container">
+
+    <section id="page1" class="page active">
+    <h1>EXPLORE THE MAGIC OF HOGWARTS</h1>
+    <button class="btn-journey" onclick="showPage('page2')">START YOUR JOURNEY <span class="quill"></span></button>
+    </section>
+
+    <section id="page2" class="page">
+    <h2>EXPLORE THE HOGWARTS COMMON ROOMS</h2>
+        <div class="houses-grid">
+            <div class="house-card gryffindor">
+                <h3>Gryffindor</h3>
+                <p>Bravery, Chivalry, Daring</p>
+                <button class="btn-enter" onclick="showPage('page3')">ENTER ROOM</button>
+            </div>
+        <div class="house-card slytherin">
+                <h3>Slytherin</h3>
+                <p>Cunning, Ambition, Pride</p>
+                <button class="btn-enter" onclick="showPage('page3')">ENTER ROOM</button>
+        </div>
+        <div class="house-card ravenclaw">
+                <h3>Ravenclaw</h3>
+                <p>Wit, Learning, Wisdom</p>
+                <button class="btn-enter" onclick="showPage('page3')">ENTER ROOM</button>
+        </div>
+        <div class="house-card hufflepuff">
+                <h3>Hufflepuff</h3>
+                <p>Loyalty, Patience, Hard work</p>
+                <button class="btn-enter" onclick="showPage('page3')">ENTER ROOM</button>
+        </div>
+        </div>
+    <div class="house-standings">
+    <div class="bar g">G: 239</div>
+    <div class="bar s">S: 232</div>
+    <div class="bar r">R: 222</div>
+    <div class="bar h">H: 213</div>
+    </div>
+    </section>
+
+        <section id="page3" class="page">
+            <p class="step-indicator">Step 3: First Class</p>
+            <h2>LEARN YOUR FIRST SPELL: THE CURSE AND CURE CLASS</h2>
+    <div class="spell-content">
+    <div class="spell-box">Identify a Jinx</div>
+    <div class="wand-movement">
+        <p>Wand Movements</p>
+    <div class="gesture-icon"></div>
+        <button class="btn-cast" onclick="showPage('page4')">CAST!</button>
+    </div>
+    <div class="spell-box">Spell Etiquette</div>
+    </div>
+        </section>
+
+    <section id="page4" class="page">
+    <div class="seal"></div>
+        <h2>JOURNEY COMPLETE</h2>
+        <p class="italic">Your Hogwarts Adventure has been officially recorded and sealed.</p>
+    <div class="checklist">
+        <span>✔️ Sorting Hat</span>
+        <span>✔️ Common Rooms</span>
+        <span>✔️ Classes</span>
+    </div>
+        <h1 class="finished-title">FINISHED!</h1>
+    </section>
+
+    <footer class="parchment-footer">
+        <p>JOIN THE COMMUNITY</p>
+    <div class="icons">🪶 ⚡ 🪄</div>
+        <p class="copyright">© 2024 THE DAILY PROPHET | All Rights Reserved</p>
+    </footer>
+    </main>
+    </div>
+[09.05.2026 11:35] Соня: <script>
+function showPage(pageId) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById(pageId).classList.add('active');
+}
+</script>
+<style>
+    body {
+margin: 0;
+padding: 0;
+background: #0a0a0a url('https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?q=80&w=2072') no-repeat center center fixed;
+background-size: cover;
+font-family: 'Georgia', serif;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+}
+
+.desktop-wrapper {
+width: 900px;
+background: rgba(0, 0, 0, 0.8);
+border-radius: 10px;
+overflow: hidden;
+box-shadow: 0 0 50px rgba(0,0,0,1);
+}
+
+
+.main-header {
+background: #111;
+color: #d4af37;
+text-align: center;
+border-bottom: 3px solid #332211;
+}
+
+.header-top {
+padding: 20px;
+background: url('path-to-castle-silhouette.jpg') no-repeat center;
+background-size: cover;
+}
+
+.logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; }
+.main-nav ul {
+list-style: none;
+padding: 10px;
+margin: 0;
+display: flex;
+justify-content: space-around;
+background: #2a1b0a;
+color: #f0e6d2;
+font-size: 12px;
+}
+
+.parchment-container {
+background: #fdf5e6; /* Колір пергаменту */
+margin: 20px auto;
+width: 85%;
+min-height: 500px;
+padding: 40px;
+position: relative;
+box-shadow: inset 0 0 100px rgba(0,0,0,0.1), 5px 5px 15px rgba(0,0,0,0.5);
+border-radius: 5px;
+text-align: center;
+color: #2b1e16;
+}
+
+/* Керування сторінками */
+.page { display: none; animation: fadeIn 0.5s; }
+.page.active { display: block; }
+
+@keyframes fadeIn {
+from { opacity: 0; } to { opacity: 1; }
+}
+
+
+button {
+background: #3e2723;
+color: #fdf5e6;
+border: none;
+padding: 10px 25px;
+cursor: pointer;
+font-family: 'Georgia';
+text-transform: uppercase;
+transition: 0.3s;
+}
+
+button:hover { background: #d4af37; color: #000; }
+
+.houses-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+margin-top: 20px;
+}
+
+.house-card {
+border: 1px solid #ccc;
+padding: 15px;
+border-radius: 8px;
+background: rgba(255,255,255,0.5);
+}
+
+.gryffindor { border-left: 10px solid #740001; }
+.slytherin { border-left: 10px solid #1a472a; }
+.ravenclaw { border-left: 10px solid #0e1a40; }
+.hufflepuff { border-left: 10px solid #ecb939; }
+
+
+.house-standings {
+display: flex;
+justify-content: space-between;
+margin-top: 30px;
+background: #eee;
+padding: 10px;
+border-radius: 5px;
+}
+
+.bar { padding: 5px 10px; color: white; font-weight: bold; border-radius: 3px; }
+.g { background: #740001; width: 35%; }
+.s { background: #1a472a; width: 30%; }
+.r { background: #0e1a40; width: 25%; }
+.h { background: #ecb939; width: 20%; color: black; }
+
+
+.parchment-footer {
+margin-top: 50px;
+border-top: 1px solid #ccc;
+padding-top: 20px;
+font-size: 12px;
+}
+</style>
+</body>
+</html>
